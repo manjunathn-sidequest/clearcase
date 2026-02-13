@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clear Case | Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">ADMIN CONSOLE</div>
+        <div class="nav-links">
+            <a href="index.html">Student View</a>
+        </div>
+    </nav>
+
+    <div id="loginSection" class="container">
+        <div class="card" style="max-width: 400px; margin: 100px auto;">
+            <h2>Admin Login</h2>
+            <input type="password" id="adminPass" placeholder="Enter Password">
+            <button onclick="adminLogin()">Access</button>
+        </div>
+    </div>
+
+    <div id="dashboard" class="container hidden">
+        <div class="card">
+            <h2>Active Complaints</h2>
+            <div id="complaintsList">
+                </div>
+        </div>
+    </div>
+
+    <div id="resolveModal" class="container hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100;">
+        <div class="card" style="margin-top: 100px;">
+            <h3>Resolve Case: <span id="modalUid"></span></h3>
+            <p id="modalText"></p>
+            <textarea id="adminReplyText" placeholder="Write your reply/solution here..."></textarea>
+            <button onclick="markUnsolved()">Submit Solution</button>
+            <button onclick="closeModal()" style="background: #333; color: white;">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clear Case | Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">CLEAR CASE</div>
+        <div class="nav-links">
+            <a href="#" onclick="showSection('home')">Home</a>
+            <a href="#" onclick="showSection('track')">Track Complaint</a>
+            <a href="admin.html">Admin Login</a>
+        </div>
+    </nav>
+
+    <div id="home" class="container">
+        <div class="card">
+            <h2>Start a New Case</h2>
+            <p>Your identity is protected. We only need your complaint.</p>
+            <textarea id="complaintInput" rows="6" placeholder="Describe your grievance clearly..."></textarea>
+            <button onclick="submitComplaint()">Analyze & Submit</button>
+        </div>
+        <div id="resultArea" class="card hidden">
+            <h3>Complaint Logged!</h3>
+            <p>Your Unique ID: <strong id="uidDisplay" style="color: var(--primary); font-size: 1.5em;"></strong></p>
+            <p style="color: #aaa;">Please save this ID to track your status.</p>
+        </div>
+    </div>
+
+    <div id="track" class="container hidden">
+        <div class="card">
+            <h2>Track Case</h2>
+            <input type="text" id="trackInput" placeholder="Enter Complaint UID (e.g., CC-12a4)">
+            <button onclick="trackComplaint()">Search</button>
+        </div>
+        
+        <div id="trackResult" class="card hidden">
+            <h3 id="t_status">Status: Loading...</h3>
+            <p><strong>Priority:</strong> <span id="t_priority"></span></p>
+            <p><strong>Time to Resolve:</strong> <span id="t_days"></span> days</p>
+            <p><strong>Admin Reply:</strong> <br><span id="t_reply" style="color: var(--primary);">Waiting for reply...</span></p>
+            
+            <div id="approvalSection" class="hidden">
+                <hr style="border-color: #333;">
+                <p>The admin has marked this as resolved. Do you confirm?</p>
+                <button onclick="approveResolution()" style="background: var(--success);">Yes, Issue Resolved</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
